@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Metrics &amp; Registry &mdash; Cehpoint ThreatGuard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar collapsed-mobile">
+      <div>
+        <div class="brand-block">
+          <div class="shield-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Cehpoint ThreatGuard</div>
+            <div class="brand-subtitle">Security Admin Console</div>
+          </div>
+          <button id="mobileMenuBtn" class="btn btn-secondary btn-sm mobile-menu-btn" type="button">Menu</button>
+        </div>
+
+        <div class="sidebar-section-label">Operations</div>
+        <nav class="sidebar-nav" aria-label="Admin Navigation">
+          <a class="nav-link" id="backOverviewLink" href="/admin/index.html#overview">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1"/>
+                <rect width="7" height="5" x="14" y="3" rx="1"/>
+                <rect width="7" height="9" x="14" y="12" rx="1"/>
+                <rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+              <span>Overview</span>
+            </span>
+          </a>
+          <a class="nav-link" id="backHistoryLink" href="/admin/index.html#history">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>URL History</span>
+            </span>
+          </a>
+          <a class="nav-link" id="backListsLink" href="/admin/index.html#lists">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Allowlist &amp; Blocklist</span>
+            </span>
+          </a>
+          <a class="nav-link" id="backReportsLink" href="/admin/index.html#reports">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" x2="4" y1="22" y2="15"/>
+              </svg>
+              <span>Staff Reports</span>
+            </span>
+          </a>
+          <a class="nav-link" id="backDiagnosticsLink" href="/admin/index.html#diagnostics">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h4l3-9 4 18 3-9h6"/>
+              </svg>
+              <span>URL Diagnostics</span>
+            </span>
+          </a>
+          <a class="nav-link active" href="/model">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+              <span>Model Metrics</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a class="nav-link" href="/">
+          <span class="nav-link-inner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Public Checker (/)</span>
+          </span>
+        </a>
+        <div class="session-chip">
+          <span class="session-dot"></span>
+          <span>Active Model Inspection</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2>Model Metrics &amp; Version Registry</h2>
+          <p class="stat-sub">Held-out test evaluation, dataset lineage, feature signal weights, and registered SQLite versions</p>
+        </div>
+        <div class="topbar-meta">
+          <span id="activeModelPill" class="pill pill-cyan">Loading...</span>
+          <button id="refreshModelBtn" class="btn btn-secondary btn-sm" type="button">Refresh Metrics</button>
+        </div>
+      </header>
+
+      <div id="modelAlert" class="alert hidden"></div>
+
+      <div class="stats-grid stats-grid-4">
+        <div class="stat-card">
+          <span class="stat-label">Accuracy (Held-Out)</span>
+          <strong class="stat-value" id="metricAccuracy">Loading...</strong>
+          <span class="stat-sub">Overall correct classification rate</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Precision (Held-Out)</span>
+          <strong class="stat-value" id="metricPrecision">Loading...</strong>
+          <span class="stat-sub">Phishing flag precision (low false positives)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Recall (Held-Out)</span>
+          <strong class="stat-value" id="metricRecall">Loading...</strong>
+          <span class="stat-sub">Phishing detection sensitivity</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">F1-Score (Held-Out)</span>
+          <strong class="stat-value" style="color: var(--green)" id="metricF1">Loading...</strong>
+          <span class="stat-sub">Harmonic mean of precision &amp; recall</span>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Active Model &amp; Dataset Summary</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <tbody id="modelSummaryTable">
+                <tr><td class="empty-state">Loading model metadata...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Held-Out Confusion Matrix</h3>
+            <span id="cmSampleBadge" class="pill pill-grey">Test set</span>
+          </div>
+          <div id="confusionMatrixGrid" class="cm-grid">
+            <p class="empty-state">Loading confusion matrix...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Top Feature Importances</h3>
+              <p class="stat-sub">Relative feature weights from the active 31-feature URL model</p>
+            </div>
+          </div>
+          <div id="featureImportanceBars" class="bar-list">
+            <p class="empty-state">Loading feature importances...</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Documented Dataset &amp; Model Limitations</h3>
+              <p class="stat-sub">Known constraints recorded during training and evaluation</p>
+            </div>
+          </div>
+          <ul id="limitationsList" class="limitation-list">
+            <li>Loading limitations...</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Registered Model Versions (SQLite)</h3>
+            <p class="stat-sub">Active and historical artifacts logged in the <code>model_versions</code> table</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Version</th>
+                <th>Algorithm</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="modelVersionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/model.js"></script>
+</body>
+</html>

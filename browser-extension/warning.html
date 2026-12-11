@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Warning - Phishing Link Checker</title>
+  <link rel="stylesheet" href="warning.css" />
+</head>
+<body>
+  <main class="warning-container">
+    <section class="warning-card" role="alert" aria-live="assertive">
+      <div class="alert-header">
+        <div class="alert-icon">!</div>
+        <div>
+          <p class="eyebrow">Phishing Link Checker &bull; Protection Alert</p>
+          <h1>Potential Phishing Website Blocked</h1>
+        </div>
+      </div>
+
+      <p class="lead">
+        This page was flagged as a potential phishing risk before loading. Entering passwords,
+        payment details, or personal information here may compromise your security.
+      </p>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <span class="label">Suspicious Domain</span>
+          <strong id="domainText" class="danger-text">—</strong>
+        </div>
+        <div id="riskScoreBox" class="detail-box hidden">
+          <span class="label">API Risk Score</span>
+          <strong id="riskScoreText">—</strong>
+        </div>
+        <div class="detail-box">
+          <span class="label">Detection Source</span>
+          <strong id="sourceText">—</strong>
+        </div>
+      </div>
+
+      <div class="url-box">
+        <span class="label">Blocked URL</span>
+        <code id="urlText">—</code>
+      </div>
+
+      <div class="reasons-box">
+        <h2>Why This Link Was Flagged</h2>
+        <ul id="reasonsList"></ul>
+      </div>
+
+      <div class="primary-actions">
+        <button id="backBtn" class="btn btn-safe" type="button">Return to Safety</button>
+        <button id="reportToggleBtn" class="btn btn-secondary" type="button">Report False Positive / URL</button>
+      </div>
+
+      <section id="reportPanel" class="report-panel hidden">
+        <h3>Submit Report to Admin Console</h3>
+        <form id="reportForm">
+          <label class="field-label" for="reportLabel">Report Type</label>
+          <select id="reportLabel" class="input">
+            <option value="SAFE">Safe (False Positive)</option>
+            <option value="PHISHING">Confirm Phishing</option>
+          </select>
+
+          <label class="field-label" for="reportNote">Additional Context</label>
+          <textarea id="reportNote" class="input" rows="2" placeholder="Optional explanation for reviewers..."></textarea>
+
+          <div class="report-actions">
+            <button type="submit" class="btn btn-secondary">Submit Report</button>
+          </div>
+          <p id="reportFeedback" class="feedback"></p>
+        </form>
+      </section>
+
+      <details class="advanced-box">
+        <summary>Advanced: Continue at your own risk</summary>
+        <p class="risk-note">
+          Only proceed if you explicitly trust this destination and understand the risk.
+          A temporary 10-minute bypass will be stored for this exact URL.
+        </p>
+        <button id="proceedBtn" class="btn btn-danger" type="button">
+          Proceed Anyway (Not Recommended)
+        </button>
+      </details>
+    </section>
+  </main>
+
+  <script src="warning.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Bytecode & Cache Artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+
+# Pytest & Tool Caches
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & IDE
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Runtime SQLite Databases, Archives, Candidates, Legacy Artifacts & Logs
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+*.zip
+dist/
+models/candidates/
+models/backups/
+models/phishing_gb_model.joblib
+
+# OS & Temporary Files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

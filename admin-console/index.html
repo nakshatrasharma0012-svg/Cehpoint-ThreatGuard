@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console &mdash; Cehpoint ThreatGuard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar collapsed-mobile">
+      <div>
+        <div class="brand-block">
+          <div class="shield-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Cehpoint ThreatGuard</div>
+            <div class="brand-subtitle">Security Admin Console</div>
+          </div>
+          <button id="mobileMenuBtn" class="btn btn-secondary btn-sm mobile-menu-btn" type="button">Menu</button>
+        </div>
+
+        <div class="sidebar-section-label">Operations</div>
+        <nav class="sidebar-nav" aria-label="Admin Navigation">
+          <button class="nav-link active" data-view="overview" type="button">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1"/>
+                <rect width="7" height="5" x="14" y="3" rx="1"/>
+                <rect width="7" height="9" x="14" y="12" rx="1"/>
+                <rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+              <span>Overview</span>
+            </span>
+          </button>
+
+          <button class="nav-link" data-view="history" type="button">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>URL History</span>
+            </span>
+          </button>
+
+          <button class="nav-link" data-view="lists" type="button">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Allowlist &amp; Blocklist</span>
+            </span>
+          </button>
+
+          <button class="nav-link" data-view="reports" type="button">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" x2="4" y1="22" y2="15"/>
+              </svg>
+              <span>Staff Reports</span>
+            </span>
+            <span id="navPendingBadge" class="nav-badge hidden">0</span>
+          </button>
+
+          <button class="nav-link" data-view="diagnostics" type="button">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h4l3-9 4 18 3-9h6"/>
+              </svg>
+              <span>URL Diagnostics</span>
+            </span>
+          </button>
+
+          <a id="modelNavLink" class="nav-link" href="/model">
+            <span class="nav-link-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+              <span>Model Metrics</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a class="nav-link" href="/">
+          <span class="nav-link-inner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Public Checker (/)</span>
+          </span>
+        </a>
+        <div class="session-chip">
+          <span class="session-dot"></span>
+          <span id="sessionStatusText">HttpOnly Admin Session</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Security Overview</h2>
+          <p class="stat-sub" id="pageSubtitle">Real-time SQLite telemetry, verdict policy enforcement, and analyst triage</p>
+        </div>
+        <div class="topbar-meta">
+          <span id="apiHealthPill" class="pill pill-grey">Checking API...</span>
+          <button id="refreshViewBtn" class="btn btn-secondary btn-sm" type="button">Refresh Data</button>
+        </div>
+      </header>
+
+      <div id="globalAlert" class="alert hidden"></div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section id="view-overview" class="view-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total URLs Checked</span>
+            <strong class="stat-value" id="statTotalChecked">Loading...</strong>
+            <span class="stat-sub" id="statUniqueUrls">Fetching telemetry...</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Phishing Detections</span>
+            <strong class="stat-value" style="color: var(--red)" id="statPhishing">Loading...</strong>
+            <span class="stat-sub">Blocked or ML-flagged</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Safe URLs</span>
+            <strong class="stat-value" style="color: var(--green)" id="statSafe">Loading...</strong>
+            <span class="stat-sub">Verified safe / allowlisted</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Suspicious (Uncertain)</span>
+            <strong class="stat-value" style="color: var(--amber)" id="statSuspicious">Loading...</strong>
+            <span class="stat-sub">Uncertain or uncorroborated</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending Reports</span>
+            <strong class="stat-value" id="statPendingReports">Loading...</strong>
+            <span class="stat-sub" id="statTotalReports">Fetching reports...</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Active Model Version</span>
+            <strong class="stat-value small-text" id="statModelVersion">Loading...</strong>
+            <span class="stat-sub"><a href="/model" id="overviewModelLink">Inspect model metrics &rarr;</a></span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 18px;">
+          <div class="card-header">
+            <div>
+              <h3>Verdict Distribution</h3>
+              <p class="stat-sub">Live breakdown computed directly from recorded SQLite verdicts</p>
+            </div>
+            <span id="distributionTotalBadge" class="pill pill-cyan">0 total verdicts</span>
+          </div>
+          <div id="overviewChart">
+            <p class="empty-state">Loading verdict distribution...</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 18px;">
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent URL Checks</h3>
+              <button class="btn btn-secondary btn-sm" type="button" data-jump="history">View History</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th>Verdict</th>
+                    <th>Risk Score</th>
+                    <th>Checked</th>
+                  </tr>
+                </thead>
+                <tbody id="recentChecksBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Staff Reports</h3>
+              <button class="btn btn-secondary btn-sm" type="button" data-jump="reports">Open Queue</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th>Suggested</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody id="recentReportsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: URL HISTORY -->
+      <section id="view-history" class="view-section hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>URL Checking History</h3>
+              <p class="stat-sub">Every scan logged to SQLite, including cache-served ML predictions</p>
+            </div>
+            <form id="historyFilterForm" class="form-row">
+              <input id="historySearchInput" class="input" style="width: 220px;" type="text" placeholder="Search URL or domain..." />
+              <select id="historyVerdictFilter" style="width: 175px;">
+                <option value="">All Verdicts</option>
+                <option value="SAFE">SAFE</option>
+                <option value="PHISHING">PHISHING</option>
+                <option value="SUSPICIOUS">SUSPICIOUS (Uncertain)</option>
+              </select>
+              <button class="btn btn-primary btn-sm" type="submit">Apply Filter</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>URL &amp; Domain</th>
+                  <th>Verdict</th>
+                  <th>Risk &amp; Decision</th>
+                  <th>Explanation Reasons</th>
+                  <th>Date &amp; Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button id="historyPrevBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+            <span id="historyPageInfo" class="stat-sub">Page 1</span>
+            <button id="historyNextBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ALLOWLIST & BLOCKLIST + CACHE -->
+      <section id="view-lists" class="view-section hidden">
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="cache-bar">
+            <div>
+              <h3 style="font-size: 15.5px; margin-bottom: 4px;">In-Memory Prediction Cache Status</h3>
+              <p class="stat-sub">Policy rules always evaluate before cached ML predictions; adding or deleting list entries triggers safe policy checks.</p>
+            </div>
+            <div class="form-row">
+              <div id="cacheStatsSummary" class="cache-metrics">
+                <span class="cache-chip">Loading cache telemetry...</span>
+              </div>
+              <button id="clearCacheBtn" class="btn btn-danger btn-sm" type="button">Clear Prediction Cache</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card list-card-allow">
+            <div class="card-header">
+              <div>
+                <h3>Allowlist (Never Blocked)</h3>
+                <p class="stat-sub">Safe domain-boundary match; overrides blocklist and ML model verdicts.</p>
+              </div>
+              <span id="allowlistCountBadge" class="pill pill-green">0 entries</span>
+            </div>
+            <form id="allowlistForm" class="form-stack" style="margin-bottom: 16px;">
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="allowPatternInput">Domain or URL Pattern</label>
+                  <input id="allowPatternInput" class="input" type="text" placeholder="example.com or https://example.com/portal" required />
+                </div>
+                <div class="field-group">
+                  <label for="allowReasonInput">Policy Reason</label>
+                  <input id="allowReasonInput" class="input" type="text" placeholder="Verified trusted partner domain" />
+                </div>
+              </div>
+              <div>
+                <button class="btn btn-success btn-sm" type="submit">Add to Allowlist</button>
+              </div>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pattern</th>
+                    <th>Reason</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="allowlistBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card list-card-block">
+            <div class="card-header">
+              <div>
+                <h3>Blocklist (Force Phishing)</h3>
+                <p class="stat-sub">Forces PHISHING verdict across domain &amp; subdomains unless allowlisted.</p>
+              </div>
+              <span id="blocklistCountBadge" class="pill pill-red">0 entries</span>
+            </div>
+            <form id="blocklistForm" class="form-stack" style="margin-bottom: 16px;">
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="blockPatternInput">Domain or URL Pattern</label>
+                  <input id="blockPatternInput" class="input" type="text" placeholder="malicious-domain.example" required />
+                </div>
+                <div class="field-group">
+                  <label for="blockReasonInput">Policy Reason</label>
+                  <input id="blockReasonInput" class="input" type="text" placeholder="Confirmed credential phishing infrastructure" />
+                </div>
+              </div>
+              <div>
+                <button class="btn btn-danger btn-sm" type="submit">Add to Blocklist</button>
+              </div>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pattern</th>
+                    <th>Reason</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="blocklistBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: STAFF REPORTS -->
+      <section id="view-reports" class="view-section hidden">
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <div>
+              <h3>Submit Staff Report</h3>
+              <p class="stat-sub">Queues a URL to <code>POST /reports</code> as <strong>PENDING</strong> for analyst verification.</p>
+            </div>
+          </div>
+          <form id="staffSubmitForm" class="form-stack">
+            <div class="form-row">
+              <div class="field-group">
+                <label for="staffReportUrl">Reported URL</label>
+                <input id="staffReportUrl" class="input" type="url" placeholder="https://suspicious.example/login" required />
+              </div>
+              <div class="field-group" style="max-width: 190px;">
+                <label for="staffReportLabel">Suggested Verdict</label>
+                <select id="staffReportLabel">
+                  <option value="PHISHING">PHISHING</option>
+                  <option value="SAFE">SAFE (False Positive)</option>
+                </select>
+              </div>
+              <div class="field-group" style="max-width: 210px;">
+                <label for="staffReporterName">Reporter / Analyst</label>
+                <input id="staffReporterName" class="input" type="text" placeholder="SOC Analyst" />
+              </div>
+            </div>
+            <div class="form-row" style="align-items: flex-end;">
+              <div class="field-group">
+                <label for="staffReportNote">Description / Context</label>
+                <input id="staffReportNote" class="input" type="text" placeholder="Summarize phishing indicators or why review is requested" />
+              </div>
+              <button class="btn btn-primary" type="submit">Submit Report</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Submitted Reports Review Queue</h3>
+              <p class="stat-sub">Review reports, record analyst notes, and update disposition status</p>
+            </div>
+            <form id="reportsFilterForm" class="form-row">
+              <input id="reportsSearchInput" class="input" style="width: 210px;" type="text" placeholder="Search URL, reporter, note..." />
+              <select id="reportsStatusFilter" style="width: 175px;">
+                <option value="">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="REVIEWED">Reviewed</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="REJECTED">Dismissed / Rejected</option>
+              </select>
+              <button class="btn btn-primary btn-sm" type="submit">Filter</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Reported URL &amp; Description</th>
+                  <th>Suggested Verdict</th>
+                  <th>Reporter</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button id="reportsPrevBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+            <span id="reportsPageInfo" class="stat-sub">Page 1</span>
+            <button id="reportsNextBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: ADMIN URL DIAGNOSTICS -->
+      <section id="view-diagnostics" class="view-section hidden">
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <div>
+              <h3>False-Positive &amp; Policy Diagnostics Inspector</h3>
+              <p class="stat-sub">Inspect raw ML model probability side-by-side with normalized hostname, network scope, and applied policy overrides without altering history.</p>
+            </div>
+          </div>
+          <form id="diagnosticsForm" class="form-row">
+            <div class="field-group">
+              <label for="diagnosticsUrlInput">Inspect Any HTTP / HTTPS URL</label>
+              <input id="diagnosticsUrlInput" class="input" type="url" placeholder="https://chatgpt.com/c/6b1954b4-5610-83e8-a1ce-35b98f7d903a" required />
+            </div>
+            <button id="runDiagnosticsBtn" class="btn btn-primary" type="submit" style="margin-top: 20px;">Run Diagnostics</button>
+          </form>
+        </div>
+
+        <div id="diagnosticsResultCard" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h3>Diagnostic Breakdown</h3>
+              <p class="stat-sub" id="diagUrlSubtitle"></p>
+            </div>
+            <span id="diagSourcePill" class="pill pill-cyan">—</span>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom: 18px;">
+            <table>
+              <tbody id="diagnosticsSummaryBody"></tbody>
+            </table>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="note-box">
+              <h4 style="font-size: 13.5px; margin-bottom: 8px; color: var(--text);">Explanation Reasons</h4>
+              <ul id="diagReasonsList" class="limitation-list"></ul>
+            </div>
+            <div class="note-box">
+              <h4 style="font-size: 13.5px; margin-bottom: 8px; color: var(--text);">Key Extracted Lexical Features</h4>
+              <div id="diagFeaturesGrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 12px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- REPORT REVIEW MODAL -->
+  <div id="reportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom: 0;">
+        <h3>Review Report #<span id="modalReportId">&mdash;</span></h3>
+        <button id="closeModalBtn" class="btn btn-secondary btn-sm" type="button">Close</button>
+      </div>
+      <div class="note-box">
+        <div class="url-cell" id="modalReportUrl"></div>
+        <div class="stat-sub" id="modalReportMeta" style="margin-top: 6px;"></div>
+      </div>
+      <div>
+        <label>Reporter Description</label>
+        <p id="modalReportNote" class="note-box" style="margin-top: 6px;"></p>
+      </div>
+      <form id="reviewReportForm" class="form-stack">
+        <div class="field-group">
+          <label for="modalStatusSelect">Review Disposition</label>
+          <select id="modalStatusSelect">
+            <option value="PENDING">PENDING</option>
+            <option value="REVIEWED">REVIEWED</option>
+            <option value="RESOLVED">RESOLVED</option>
+            <option value="REJECTED">REJECTED (Dismissed)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="modalAdminNotes">Admin Review Notes</label>
+          <textarea id="modalAdminNotes" rows="3" placeholder="Document verification outcome or allowlist/blocklist policy action taken..."></textarea>
+        </div>
+        <div class="form-row" style="justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary">Save Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

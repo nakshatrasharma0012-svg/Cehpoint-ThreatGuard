@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sign In &mdash; Cehpoint ThreatGuard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-header">
+        <div class="shield-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Cehpoint ThreatGuard</h1>
+          <div class="login-subtitle">Security Operations Admin Console</div>
+        </div>
+      </div>
+
+      <div class="security-notice">
+        <strong>Administrators only.</strong> Signs in using a server-verified HTTP-only session cookie. Ordinary visitors do not need a key and can use the public URL checker.
+      </div>
+
+      <div id="loginError" class="alert alert-err hidden" role="alert"></div>
+
+      <form id="loginForm" class="form-stack">
+        <div class="field-group">
+          <label for="adminKeyInput">Admin Access Key</label>
+          <input
+            id="adminKeyInput"
+            class="input"
+            type="password"
+            autocomplete="off"
+            placeholder="Enter your PHISHING_ADMIN_KEY secret"
+            required
+          />
+          <span class="stat-sub">Validated against the backend environment configuration; never saved in browser storage.</span>
+        </div>
+
+        <button id="loginBtn" class="btn btn-primary" type="submit" style="width: 100%; padding: 11px;">
+          Sign In to Admin Console
+        </button>
+      </form>
+
+      <div class="login-divider">
+        <details id="apiBaseGroup" class="advanced-panel">
+          <summary>Backend API Connection Settings</summary>
+          <div class="field-group">
+            <label for="apiBaseInput">FastAPI Backend Base URL</label>
+            <div class="form-row">
+              <input id="apiBaseInput" class="input" type="url" placeholder="http://127.0.0.1:8000" />
+              <button id="saveApiUrlBtn" class="btn btn-secondary btn-sm" type="button">Save URL</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="login-divider" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <a href="/" style="font-size: 13px; font-weight: 600;">&larr; Back to Public Phishing Checker</a>
+        <span class="pill pill-cyan">HttpOnly Auth</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

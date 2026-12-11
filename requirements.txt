@@ -1,0 +1,19 @@
+# Core Web Framework and Server
+fastapi==0.165.2
+uvicorn==0.56.0
+pydantic==2.14.4
+starlette==1.10.0
+
+# Machine Learning & Data Processing
+# Pinned to exact scikit-learn version used to train models/phishing_model.joblib
+scikit-learn==1.9.1
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+
+# HTTP Client (for optional threat-intel lookups, public feeds & TestClient)
+requests==2.34.2
+httpx==0.29.0
+
+# Testing
+pytest==9.2.0

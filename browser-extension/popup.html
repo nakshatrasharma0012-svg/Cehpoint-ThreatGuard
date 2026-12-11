@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Link Checker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Shield Icon" class="logo" />
+        <div>
+          <h1>Phishing Link Checker</h1>
+          <p class="subtitle">URL Lexical &amp; Policy Guard</p>
+        </div>
+      </div>
+      <span id="apiBadge" class="api-badge api-unknown">Checking...</span>
+    </header>
+
+    <section class="status-card" id="statusCard">
+      <div class="status-top">
+        <span id="statusDot" class="status-dot dot-grey"></span>
+        <span id="statusLabel" class="status-label">Checking...</span>
+      </div>
+      <div class="domain-row">
+        <span class="meta-label">Website Domain</span>
+        <span id="domainValue" class="domain-value">—</span>
+      </div>
+      <div class="url-preview" id="urlValue">—</div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="meta-label">Prediction</span>
+          <strong id="verdictValue">—</strong>
+        </div>
+        <div class="metric-box">
+          <span class="meta-label">Risk Score</span>
+          <strong id="riskScoreValue">N/A</strong>
+        </div>
+        <div class="metric-box">
+          <span class="meta-label">Source</span>
+          <strong id="sourceValue">—</strong>
+        </div>
+      </div>
+
+      <div class="reasons-section">
+        <span class="meta-label">Analysis Reasons</span>
+        <ul id="reasonsList" class="reasons-list">
+          <li class="muted">Waiting for check...</li>
+        </ul>
+      </div>
+
+      <div class="checked-row">
+        <span class="meta-label">Last checked:</span>
+        <span id="lastCheckedValue">—</span>
+      </div>
+
+      <div class="actions">
+        <button id="refreshBtn" class="btn btn-primary" type="button">Check Again</button>
+        <button id="toggleReportBtn" class="btn btn-secondary" type="button">Report URL</button>
+      </div>
+    </section>
+
+    <section id="reportSection" class="panel hidden">
+      <h2>Submit URL Report</h2>
+      <form id="reportForm">
+        <label class="field-label" for="reportLabel">Suggested Classification</label>
+        <select id="reportLabel" class="input">
+          <option value="PHISHING">Phishing / Malicious</option>
+          <option value="SAFE">Safe (False Positive)</option>
+        </select>
+
+        <label class="field-label" for="reportNote">Reason / Notes</label>
+        <textarea id="reportNote" class="input textarea" rows="2" placeholder="Describe why this URL looks suspicious or safe..."></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Send Report</button>
+          <button id="cancelReportBtn" type="button" class="btn btn-secondary">Cancel</button>
+        </div>
+        <p id="reportMessage" class="feedback"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Manual URL Check</h2>
+      <form id="manualCheckForm" class="inline-form">
+        <input id="manualUrlInput" class="input" type="url" placeholder="https://example.com/login" required />
+        <button type="submit" class="btn btn-secondary">Scan</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="settings-header">
+        <h2>Extension Settings</h2>
+        <label class="switch-label">
+          <input type="checkbox" id="protectionToggle" checked />
+          <span>Auto-Protect</span>
+        </label>
+      </div>
+      <form id="settingsForm" class="inline-form">
+        <input id="apiBaseUrlInput" class="input" type="url" placeholder="http://127.0.0.1:8000" required />
+        <button type="submit" class="btn btn-secondary">Save</button>
+      </form>
+      <p id="settingsMessage" class="feedback"></p>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

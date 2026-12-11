@@ -1,0 +1,70 @@
+{
+  "collection_date_utc": "2026-12-08T11:22:57.850165+00:00",
+  "prepared_at_utc": "2026-12-09T19:30:21.493557+00:00",
+  "total_urls": 13975,
+  "unique_hostnames": 11219,
+  "label_counts": {
+    "benign_0": 6977,
+    "phishing_1": 6998
+  },
+  "source_counts": {
+    "phishtank": 6402,
+    "tranco": 2865,
+    "wikipedia_vetted_extlinks_d3": 1684,
+    "wikipedia_vetted_subdomain_roots": 851,
+    "openphish": 596,
+    "wikipedia_extlinks_b4": 184,
+    "wikipedia_extlinks_b1": 167,
+    "wikipedia_extlinks_b8": 165,
+    "wikipedia_extlinks_b6": 153,
+    "wikipedia_extlinks_b3": 153,
+    "wikipedia_extlinks_b9": 153,
+    "wikipedia_extlinks_b5": 142,
+    "wikipedia_extlinks_b2": 114,
+    "wikipedia_extlinks_b10": 112,
+    "wikipedia_extlinks_b7": 83,
+    "apache_projects_directory": 55,
+    "pypi_top_packages": 6,
+    "stackexchange_askubuntu": 6,
+    "common_crawl_nasa.gov": 6,
+    "common_crawl_python.org": 6,
+    "stackexchange_serverfault": 6,
+    "stackexchange_stackoverflow": 6,
+    "wikipedia_api": 6,
+    "python_docs_nav": 6,
+    "openalex_works": 6,
+    "stackexchange_superuser": 6,
+    "stackexchange_security": 6,
+    "common_crawl_mit.edu": 6,
+    "mdn_sitemap": 6,
+    "github_events": 4,
+    "huggingface_api": 4,
+    "archive_org_items": 2,
+    "youtube_rss_mit_ocw": 2,
+    "youtube_rss_google_developers": 2,
+    "huggingface_datasets": 2,
+    "github_api": 2
+  },
+  "invalid_urls_skipped": {
+    "openphish_day1": 0,
+    "openphish_day2": 0,
+    "phishtank": 26,
+    "benign_deep_links": 0,
+    "benign_subdomains_and_saas": 0,
+    "tranco": 0
+  },
+  "cross_source_duplicates_removed": 0,
+  "conflicting_label_hostnames_resolved": 6,
+  "sampling_config": {
+    "max_phishing_samples": 7000,
+    "max_deep_link_benign": 4500,
+    "max_urls_per_hostname": 6,
+    "tranco_top_pool_size": 100000,
+    "random_state": 42
+  },
+  "limitations": [
+    "Source-label correlation: benign URLs come from Tranco, Wikipedia/Wikimedia external links, StackExchange, GitHub, HuggingFace, MDN, official YouTube RSS, and Common Crawl top domains, whereas phishing URLs come exclusively from OpenPhish and PhishTank.",
+    "Commercial SaaS, banking, and authenticated e-commerce portal URLs remain under-represented among benign samples.",
+    "URL-only lexical datasets cannot detect compromised legitimate domains hosting phishing pages without inspecting page content or domain reputation."
+  ]
+}

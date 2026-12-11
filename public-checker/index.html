@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cehpoint ThreatGuard &mdash; AI-Powered Phishing Link Detection</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Cehpoint ThreatGuard</div>
+          <div class="brand-tag">Phishing Link Checker Service</div>
+        </div>
+      </a>
+
+      <nav class="top-nav">
+        <span id="apiStatusPill" class="status-pill">
+          <span class="dot"></span>
+          <span id="apiStatusText">Checking service...</span>
+        </span>
+        <a class="admin-nav-link" href="/admin/login.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Admin Console</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="scanner-card">
+      <div class="eyebrow">Real-Time URL Lexical &amp; Policy Analysis</div>
+      <h1>AI-Powered Phishing Link Detection</h1>
+      <p class="hero-sub">
+        Paste any HTTP or HTTPS link to inspect 31 lexical URL signals and security policy rules.
+        Cehpoint ThreatGuard evaluates links locally without visiting the destination website.
+      </p>
+
+      <form id="checkForm" class="scanner-form">
+        <label class="sr-only" for="urlInput">URL to analyze</label>
+        <input
+          id="urlInput"
+          class="url-input"
+          type="text"
+          placeholder="Paste a URL to inspect (e.g., https://example.com/account/login)"
+          autocomplete="off"
+          required
+        />
+        <button id="checkUrlBtn" class="btn btn-primary" type="submit">
+          <span id="btnSpinner" class="spinner hidden" aria-hidden="true"></span>
+          <span id="btnLabel">Check URL</span>
+        </button>
+      </form>
+
+      <div class="samples-bar">
+        <span class="samples-label">Controlled test examples:</span>
+        <button type="button" class="sample-chip" data-url="https://google.com/">
+          Safe Link (google.com)
+        </button>
+        <button type="button" class="sample-chip" data-url="https://en.wikipedia.org/wiki/Phishing">
+          Suspicious / Uncertain Link
+        </button>
+        <button type="button" class="sample-chip" data-url="http://192.168.1.50/login/verify-paypal-account?token=998877">
+          Phishing Link (IP + Keywords)
+        </button>
+      </div>
+
+      <div id="errorAlert" class="alert alert-err hidden" role="alert"></div>
+    </section>
+
+    <section id="resultCard" class="result-card hidden" aria-live="polite">
+      <div class="result-top">
+        <div class="verdict-identity">
+          <div id="verdictIcon" class="verdict-icon" aria-hidden="true"></div>
+          <div>
+            <span class="meta-label">Classification Verdict</span>
+            <h2 id="verdictTitle" class="verdict-title">—</h2>
+          </div>
+        </div>
+        <span id="riskBadge" class="badge">—</span>
+      </div>
+
+      <div class="checked-url-bar">
+        <span class="meta-label">Analyzed URL</span>
+        <code id="checkedUrlText">—</code>
+      </div>
+
+      <div class="result-metrics">
+        <div class="metric-tile">
+          <span class="meta-label">Risk Level</span>
+          <strong id="riskLevelText">—</strong>
+        </div>
+        <div class="metric-tile">
+          <span class="meta-label">Risk Score</span>
+          <strong id="riskScoreText">—</strong>
+          <div id="riskMeter" class="risk-meter hidden">
+            <div id="riskMeterFill" class="risk-meter-fill"></div>
+          </div>
+        </div>
+        <div class="metric-tile">
+          <span class="meta-label">Decision Source</span>
+          <strong id="sourceText">—</strong>
+        </div>
+      </div>
+
+      <div class="reasons-panel">
+        <h3>Explanation Reasons</h3>
+        <ul id="reasonsList" class="reasons-list"></ul>
+      </div>
+
+      <div class="result-actions">
+        <span id="cacheNote" class="meta-label"></span>
+        <button id="toggleReportBtn" class="btn btn-secondary btn-sm" type="button">
+          Report Incorrect Verdict / Suspicious URL
+        </button>
+      </div>
+
+      <div id="reportBox" class="report-drawer hidden">
+        <h4>Submit URL Report for Security Review</h4>
+        <form id="publicReportForm">
+          <div class="report-grid">
+            <div class="field" style="max-width: 220px;">
+              <label for="reportLabelSelect">Suggested Classification</label>
+              <select id="reportLabelSelect">
+                <option value="PHISHING">PHISHING</option>
+                <option value="SAFE">SAFE (False Positive)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reportNoteInput">Description (optional)</label>
+              <input
+                id="reportNoteInput"
+                type="text"
+                placeholder="Explain why this link should be reviewed..."
+              />
+            </div>
+            <button id="sendReportBtn" class="btn btn-secondary" type="submit">Submit Report</button>
+          </div>
+          <p id="reportStatus" class="feedback"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="info-grid" aria-label="Security architecture overview">
+      <article class="info-card">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+        <h3>Zero-Visit Lexical Inspection</h3>
+        <p>
+          Checks domain depth, character entropy, IP literals, Punycode, ports, and deceptive
+          keywords strictly from the URL string without fetching remote HTML.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Allowlist &amp; Blocklist Policies</h3>
+        <p>
+          Verified domain allowlists and blocklists are enforced before ML scoring and cached
+          verdicts so security policies always take immediate precedence.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3>No Visitor Credentials Needed</h3>
+        <p>
+          Public URL checks require no access keys or accounts. Only administrators sign in at
+          the Console to review reports, audit history, and manage policies.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Cehpoint ThreatGuard &bull; AI Phishing Link Checker</span>
+      <a href="/admin/login.html">Administrator Sign In &rarr;</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/public/js/checker.js"></script>
+</body>
+</html>

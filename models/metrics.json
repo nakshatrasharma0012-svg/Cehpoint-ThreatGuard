@@ -1,0 +1,377 @@
+{
+  "evaluated_at_utc": "2026-12-09T19:36:08.261535+00:00",
+  "split_strategy": "Nested StratifiedGroupKFold (grouped by hostname): outer 5-fold (~20% untouched test), inner 4-fold (~60% train / ~20% validation)",
+  "selected_model": "day3_hist_gradient_boosting",
+  "selected_algorithm": "HistGradientBoostingClassifier",
+  "selection_criterion": "Highest F1 score on Validation split (fitted on Train only)",
+  "random_state": 42,
+  "duplicates_removed_before_split": 0,
+  "overlap_verification": {
+    "train_val_url_overlap": 0,
+    "train_test_url_overlap": 0,
+    "val_test_url_overlap": 0,
+    "train_val_hostname_overlap": 0,
+    "train_test_hostname_overlap": 0,
+    "val_test_hostname_overlap": 0
+  },
+  "train_test_url_overlap": 0,
+  "train_test_hostname_overlap": 0,
+  "partition_counts": {
+    "train_samples": 8385,
+    "validation_samples": 2795,
+    "test_samples": 2795,
+    "train_unique_hostnames": 6731,
+    "validation_unique_hostnames": 2244,
+    "test_unique_hostnames": 2244
+  },
+  "train_samples": 8385,
+  "validation_samples": 2795,
+  "test_samples": 2795,
+  "train_class_distribution": {
+    "benign_0": 4185,
+    "phishing_1": 4200
+  },
+  "validation_class_distribution": {
+    "benign_0": 1396,
+    "phishing_1": 1399
+  },
+  "test_class_distribution": {
+    "benign_0": 1396,
+    "phishing_1": 1399
+  },
+  "benign_train_structural_coverage": {
+    "with_deep_path_gt_0": 1866,
+    "with_query_params_gt_0": 305
+  },
+  "validation_comparison": [
+    {
+      "model_name": "day1_features_gradient_boosting",
+      "algorithm": "GradientBoostingClassifier (11 Day 1 features)",
+      "num_features": 11,
+      "accuracy": 0.8701,
+      "precision": 0.8854,
+      "recall": 0.8506,
+      "f1_score": 0.8677,
+      "confusion_matrix": {
+        "labels": [
+          "benign_0",
+          "phishing_1"
+        ],
+        "matrix": [
+          [
+            1242,
+            154
+          ],
+          [
+            209,
+            1190
+          ]
+        ],
+        "tn": 1242,
+        "fp": 154,
+        "fn": 209,
+        "tp": 1190
+      }
+    },
+    {
+      "model_name": "day3_gradient_boosting",
+      "algorithm": "GradientBoostingClassifier",
+      "num_features": 31,
+      "accuracy": 0.9159,
+      "precision": 0.9484,
+      "recall": 0.8799,
+      "f1_score": 0.9129,
+      "confusion_matrix": {
+        "labels": [
+          "benign_0",
+          "phishing_1"
+        ],
+        "matrix": [
+          [
+            1329,
+            67
+          ],
+          [
+            168,
+            1231
+          ]
+        ],
+        "tn": 1329,
+        "fp": 67,
+        "fn": 168,
+        "tp": 1231
+      }
+    },
+    {
+      "model_name": "day3_random_forest",
+      "algorithm": "RandomForestClassifier",
+      "num_features": 31,
+      "accuracy": 0.9263,
+      "precision": 0.955,
+      "recall": 0.8949,
+      "f1_score": 0.924,
+      "confusion_matrix": {
+        "labels": [
+          "benign_0",
+          "phishing_1"
+        ],
+        "matrix": [
+          [
+            1337,
+            59
+          ],
+          [
+            147,
+            1252
+          ]
+        ],
+        "tn": 1337,
+        "fp": 59,
+        "fn": 147,
+        "tp": 1252
+      }
+    },
+    {
+      "model_name": "day3_hist_gradient_boosting",
+      "algorithm": "HistGradientBoostingClassifier",
+      "num_features": 31,
+      "accuracy": 0.927,
+      "precision": 0.953,
+      "recall": 0.8985,
+      "f1_score": 0.9249,
+      "confusion_matrix": {
+        "labels": [
+          "benign_0",
+          "phishing_1"
+        ],
+        "matrix": [
+          [
+            1334,
+            62
+          ],
+          [
+            142,
+            1257
+          ]
+        ],
+        "tn": 1334,
+        "fp": 62,
+        "fn": 142,
+        "tp": 1257
+      }
+    }
+  ],
+  "selected_validation_metrics": {
+    "accuracy": 0.927,
+    "precision": 0.953,
+    "recall": 0.8985,
+    "f1_score": 0.9249,
+    "confusion_matrix": {
+      "labels": [
+        "benign_0",
+        "phishing_1"
+      ],
+      "matrix": [
+        [
+          1334,
+          62
+        ],
+        [
+          142,
+          1257
+        ]
+      ],
+      "tn": 1334,
+      "fp": 62,
+      "fn": 142,
+      "tp": 1257
+    }
+  },
+  "accuracy": 0.9274,
+  "precision": 0.9436,
+  "recall": 0.9092,
+  "f1_score": 0.9261,
+  "false_positive_rate": 0.0544,
+  "false_negative_rate": 0.0908,
+  "confusion_matrix": {
+    "labels": [
+      "benign_0",
+      "phishing_1"
+    ],
+    "matrix": [
+      [
+        1320,
+        76
+      ],
+      [
+        127,
+        1272
+      ]
+    ],
+    "tn": 1320,
+    "fp": 76,
+    "fn": 127,
+    "tp": 1272
+  },
+  "classification_report": {
+    "SAFE (0)": {
+      "precision": 0.912232204561161,
+      "recall": 0.9455587392550143,
+      "f1-score": 0.9285965529370384,
+      "support": 1396.0
+    },
+    "PHISHING (1)": {
+      "precision": 0.9436201780415431,
+      "recall": 0.9092208720514653,
+      "f1-score": 0.9261012013105205,
+      "support": 1399.0
+    },
+    "accuracy": 0.9273703041144902,
+    "macro avg": {
+      "precision": 0.9279261913013521,
+      "recall": 0.9273898056532398,
+      "f1-score": 0.9273488771237794,
+      "support": 2795.0
+    },
+    "weighted avg": {
+      "precision": 0.9279430363676204,
+      "recall": 0.9273703041144902,
+      "f1-score": 0.9273475379368601,
+      "support": 2795.0
+    }
+  },
+  "generalization_by_category": {
+    "apex_homepages": {
+      "samples": 576,
+      "benign_0": 509,
+      "phishing_1": 67,
+      "tn": 501,
+      "fp": 8,
+      "fn": 36,
+      "tp": 31,
+      "fpr": 0.0157,
+      "fnr": 0.5373,
+      "accuracy": 0.9236,
+      "precision": 0.7949,
+      "recall": 0.4627,
+      "f1_score": 0.5849
+    },
+    "subdomain_homepages": {
+      "samples": 995,
+      "benign_0": 237,
+      "phishing_1": 758,
+      "tn": 219,
+      "fp": 18,
+      "fn": 48,
+      "tp": 710,
+      "fpr": 0.0759,
+      "fnr": 0.0633,
+      "accuracy": 0.9337,
+      "precision": 0.9753,
+      "recall": 0.9367,
+      "f1_score": 0.9556
+    },
+    "deep_path_or_query": {
+      "samples": 1265,
+      "benign_0": 655,
+      "phishing_1": 610,
+      "tn": 602,
+      "fp": 53,
+      "fn": 45,
+      "tp": 565,
+      "fpr": 0.0809,
+      "fnr": 0.0738,
+      "accuracy": 0.9225,
+      "precision": 0.9142,
+      "recall": 0.9262,
+      "f1_score": 0.9202
+    },
+    "high_digit_or_uuid_paths": {
+      "samples": 524,
+      "benign_0": 381,
+      "phishing_1": 143,
+      "tn": 373,
+      "fp": 8,
+      "fn": 22,
+      "tp": 121,
+      "fpr": 0.021,
+      "fnr": 0.1538,
+      "accuracy": 0.9427,
+      "precision": 0.938,
+      "recall": 0.8462,
+      "f1_score": 0.8897
+    },
+    "keyword_bearing_urls": {
+      "samples": 160,
+      "benign_0": 27,
+      "phishing_1": 133,
+      "tn": 18,
+      "fp": 9,
+      "fn": 5,
+      "tp": 128,
+      "fpr": 0.3333,
+      "fnr": 0.0376,
+      "accuracy": 0.9125,
+      "precision": 0.9343,
+      "recall": 0.9624,
+      "f1_score": 0.9481
+    },
+    "tld_com": {
+      "samples": 1172,
+      "benign_0": 633,
+      "phishing_1": 539,
+      "tn": 608,
+      "fp": 25,
+      "fn": 62,
+      "tp": 477,
+      "fpr": 0.0395,
+      "fnr": 0.115,
+      "accuracy": 0.9258,
+      "precision": 0.9502,
+      "recall": 0.885,
+      "f1_score": 0.9164
+    },
+    "tld_org_edu_gov": {
+      "samples": 279,
+      "benign_0": 267,
+      "phishing_1": 12,
+      "tn": 252,
+      "fp": 15,
+      "fn": 3,
+      "tp": 9,
+      "fpr": 0.0562,
+      "fnr": 0.25,
+      "accuracy": 0.9355,
+      "precision": 0.375,
+      "recall": 0.75,
+      "f1_score": 0.5
+    },
+    "tld_other_non_com": {
+      "samples": 1342,
+      "benign_0": 496,
+      "phishing_1": 846,
+      "tn": 460,
+      "fp": 36,
+      "fn": 62,
+      "tp": 784,
+      "fpr": 0.0726,
+      "fnr": 0.0733,
+      "accuracy": 0.927,
+      "precision": 0.9561,
+      "recall": 0.9267,
+      "f1_score": 0.9412
+    }
+  },
+  "day1_historical_baseline": {
+    "dataset_total_urls": 900,
+    "train_samples": 720,
+    "test_samples": 180,
+    "algorithm": "GradientBoostingClassifier",
+    "num_features": 11,
+    "accuracy": 0.9722,
+    "precision": 0.9825,
+    "recall": 0.9333,
+    "f1_score": 0.9573,
+    "url_length_importance": 0.817111
+  }
+}

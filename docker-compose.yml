@@ -1,0 +1,60 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cehpoint-threatguard-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PHISHING_DB_PATH: /app/data/runtime/phishing_checker.db
+      PHISHING_MODEL_PATH: /app/models/phishing_model.joblib
+      PHISHING_MODEL_META_PATH: /app/models/model_metadata.json
+      PHISHING_METRICS_PATH: /app/models/metrics.json
+      PHISHING_CACHE_TTL_SECONDS: ${PHISHING_CACHE_TTL_SECONDS:-300}
+      PHISHING_CACHE_MAX_SIZE: ${PHISHING_CACHE_MAX_SIZE:-1000}
+      PHISHING_RATE_LIMIT_ENABLED: ${PHISHING_RATE_LIMIT_ENABLED:-true}
+      PHISHING_RATE_LIMIT_PREDICT: ${PHISHING_RATE_LIMIT_PREDICT:-60/minute}
+      PHISHING_RATE_LIMIT_REPORTS: ${PHISHING_RATE_LIMIT_REPORTS:-20/minute}
+      PHISHING_RATE_LIMIT_LOGIN: ${PHISHING_RATE_LIMIT_LOGIN:-10/minute}
+      PHISHING_MAX_REQUEST_BODY_BYTES: ${PHISHING_MAX_REQUEST_BODY_BYTES:-32768}
+      PHISHING_ENABLE_EXTERNAL_REPUTATION: ${PHISHING_ENABLE_EXTERNAL_REPUTATION:-false}
+      PHISHING_REPUTATION_PROVIDER: ${PHISHING_REPUTATION_PROVIDER:-none}
+    volumes:
+      - threatguard_db:/app/data/runtime
+      - ./models:/app/models
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); assert r.status == 200"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  admin-console:
+    build:
+      context: .
+      dockerfile: Dockerfile.admin
+    container_name: cehpoint-threatguard-admin
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/nginx-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  threatguard_db:

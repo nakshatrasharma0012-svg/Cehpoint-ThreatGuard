@@ -1,0 +1,30 @@
+# Secrets & environment files (NEVER bake into images)
+.env
+.env.*
+!.env.example
+
+# Local virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+
+# Release archives, raw feeds, runtime SQLite DBs & logs
+dist/
+*.zip
+data/raw/
+data/processed/
+data/*.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+*.tmp
+.git/
+.gitignore
+browser-extension/

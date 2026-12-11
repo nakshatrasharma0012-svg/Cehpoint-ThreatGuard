@@ -1,0 +1,266 @@
+{
+  "collection_date_utc": "2026-12-08T11:22:57.850165+00:00",
+  "sources": [
+    {
+      "source": "wikipedia_api",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=100&prop=info&inprop=url&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 100,
+      "error": null
+    },
+    {
+      "source": "stackexchange_stackoverflow",
+      "feed_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&site=stackoverflow&pagesize=40",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 40,
+      "error": null
+    },
+    {
+      "source": "stackexchange_superuser",
+      "feed_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&site=superuser&pagesize=40",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 40,
+      "error": null
+    },
+    {
+      "source": "stackexchange_serverfault",
+      "feed_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&site=serverfault&pagesize=40",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 40,
+      "error": null
+    },
+    {
+      "source": "stackexchange_askubuntu",
+      "feed_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&site=askubuntu&pagesize=40",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 40,
+      "error": null
+    },
+    {
+      "source": "stackexchange_security",
+      "feed_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&site=security&pagesize=40",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 40,
+      "error": null
+    },
+    {
+      "source": "github_api",
+      "feed_url": "https://api.github.com/search/repositories?q=stars:>10000&sort=stars&per_page=100",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 100,
+      "error": null
+    },
+    {
+      "source": "huggingface_api",
+      "feed_url": "https://huggingface.co/api/models?limit=100",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 100,
+      "error": null
+    },
+    {
+      "source": "mdn_sitemap",
+      "feed_url": "https://developer.mozilla.org/sitemaps/en-us/sitemap.xml.gz",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 100,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b1",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 309,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b2",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 395,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b3",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 414,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b4",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 353,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b5",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 396,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b6",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 412,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b7",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 236,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b8",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 359,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b9",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 338,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b10",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 330,
+      "error": null
+    },
+    {
+      "source": "wikipedia_extlinks_b11",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "unavailable",
+      "http_status": 429,
+      "raw_lines": 0,
+      "error": "429 Client Error: Too Many Requests for url: https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json"
+    },
+    {
+      "source": "wikipedia_extlinks_b12",
+      "feed_url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "unavailable",
+      "http_status": 429,
+      "raw_lines": 0,
+      "error": "429 Client Error: Too Many Requests for url: https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=50&prop=extlinks&ellimit=500&format=json"
+    },
+    {
+      "source": "youtube_rss_google_developers",
+      "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 13,
+      "error": null
+    },
+    {
+      "source": "youtube_rss_mit_ocw",
+      "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEBb1b_L6zDS3xTUrIALZOw",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 14,
+      "error": null
+    },
+    {
+      "source": "youtube_rss_python_psf",
+      "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_c2m6V9sR4vH2dM5u7S5gQ",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "unavailable",
+      "http_status": 404,
+      "raw_lines": 0,
+      "error": "404 Client Error: Not Found for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC_c2m6V9sR4vH2dM5u7S5gQ"
+    },
+    {
+      "source": "common_crawl_mit.edu",
+      "feed_url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=mit.edu/*&output=json&limit=25&filter=status:200",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 25,
+      "error": null
+    },
+    {
+      "source": "common_crawl_nasa.gov",
+      "feed_url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=nasa.gov/*&output=json&limit=25&filter=status:200",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 25,
+      "error": null
+    },
+    {
+      "source": "common_crawl_python.org",
+      "feed_url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=python.org/*&output=json&limit=25&filter=status:200",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "success",
+      "http_status": 200,
+      "raw_lines": 25,
+      "error": null
+    },
+    {
+      "source": "common_crawl_apache.org",
+      "feed_url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=apache.org/*&output=json&limit=25&filter=status:200",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "unavailable",
+      "http_status": null,
+      "raw_lines": 0,
+      "error": "HTTPSConnectionPool(host='index.commoncrawl.org', port=443): Read timed out. (read timeout=10)"
+    },
+    {
+      "source": "common_crawl_bbc.com",
+      "feed_url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=bbc.com/*&output=json&limit=25&filter=status:200",
+      "output_file": "data\\raw\\benign_deep_links.csv",
+      "status": "unavailable",
+      "http_status": 404,
+      "raw_lines": 0,
+      "error": "404 Client Error: Not Found for url: https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=bbc.com/*&output=json&limit=25&filter=status:200"
+    }
+  ]
+}
